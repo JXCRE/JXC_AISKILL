@@ -12,8 +12,9 @@ static const uint32_t sample_interval = 100;
 
 //----------------------------------------------------------------------------------------------------采样界面初始化
 samplepanel::samplepanel(QWidget *parent)
-    : QWidget(parent), m_start(new QPushButton(QStringLiteral("开始"), this))
+    : QWidget(parent)
 {
+    m_start = new QPushButton(QStringLiteral("开始"), this);
     m_start->setObjectName(QStringLiteral("start"));
     m_start->setProperty("sampleinterval", sample_interval);
     connect(m_start, &QPushButton::clicked, this, &samplepanel::slt_start_sample);

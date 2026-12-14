@@ -185,6 +185,7 @@ int adc_read(uint8_t channel, uint16_t *value);
 
 ## Qt 特殊规则
 
+- Qt 类构造函数的冒号初始化列表只允许基类初始化，如 `QWidget(parent)`；不得在其中初始化任何成员变量或控件。成员变量赋值、控件创建放在构造函数体内，例如 `m_start = new QPushButton(QStringLiteral("开始"), this);`，禁止写成 `m_start(new QPushButton(...))`。此规则仅针对 Qt 类，不扩展到普通 C++ 类。如果成员因语言约束必须使用初始化列表（如引用成员、const 成员），先指出冲突并确认设计，不生成无法编译的赋值代码。
 - 自定义信号使用 `sig_` 加小写下划线名称，如 `sig_sample_ready`。
 - 自定义槽函数使用 `slt_` 加小写下划线名称，如 `slt_start_sample`。
 - 新 Qt Designer 控件名只表达用途，全小写且不加下划线，不添加控件类型，例如 `start`、`sampleinterval`。
